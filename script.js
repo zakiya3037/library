@@ -1,22 +1,25 @@
-const myLibrary=[]; 
+
+const myLibrary = [];
+
 function Book(title, author, pages, read) {
-   this.id = crypto.randomUUID();
-   this.title = title;
-   this.author = author ; 
-   this.pages = pages ; 
-   this.read = read ;
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
 }
 
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
 }
-addBookToLibrary("JavaScript", "John", 300, true);
 
+addBookToLibrary("JavaScript", "John", 300, true);
 addBookToLibrary("HTML", "David", 200, false);
 addBookToLibrary("CSS", "Robert", 250, true);
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, true);
-addBookToLibrary("Atomic Habits", "James Clear", 320, false)
+addBookToLibrary("Atomic Habits", "James Clear", 320, false);
+
 console.log(myLibrary);
 
 const libraryDiv = document.getElementById("library");
@@ -25,11 +28,9 @@ function displayBooks() {
     libraryDiv.innerHTML = "";
 
     myLibrary.forEach(function(book) {
-
         const card = document.createElement("div");
 
         card.classList.add("card");
-
         card.dataset.id = book.id;
 
         const title = document.createElement("h3");
@@ -48,7 +49,43 @@ function displayBooks() {
         card.appendChild(status);
 
         libraryDiv.appendChild(card);
-
     });
 }
- displayBooks();
+
+displayBooks();
+
+// Dialog functionality
+
+const dialog = document.getElementById("book-dialog");
+const form = document.getElementById("book-form");
+
+const newBookBtn = document.getElementById("new-book-btn");
+const cancelBtn = document.getElementById("cancel-btn");
+
+newBookBtn.addEventListener("click", () => {
+    dialog.showModal();
+});
+
+cancelBtn.addEventListener("click", () => {
+    dialog.close();
+});
+
+
+form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const title = document.getElementById("title").value;
+    const author = document.getElementById("author").value;
+    const pages = Number(document.getElementById("pages").value);
+    const read = document.getElementById("read").checked;
+
+    addBookToLibrary(title, author, pages, read);
+
+    displayBooks();
+
+    form.reset();
+
+    dialog.close();
+
+});

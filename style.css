@@ -3,3 +3,16 @@
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
 }
+.card {
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 16px;
+}
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
