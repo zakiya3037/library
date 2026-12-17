@@ -9,6 +9,11 @@ function Book(title, author, pages, read) {
     this.read = read;
 }
 
+// Step 6.1: Toggle read status using prototype
+Book.prototype.toggleRead = function() {
+    this.read = !this.read;
+};
+
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
@@ -33,6 +38,11 @@ function displayBooks() {
         card.classList.add("card");
         card.dataset.id = book.id;
 
+        // Style read books
+        if (book.read) {
+            card.classList.add("read");
+        }
+
         const title = document.createElement("h3");
         const author = document.createElement("p");
         const pages = document.createElement("p");
@@ -48,13 +58,12 @@ function displayBooks() {
         card.appendChild(pages);
         card.appendChild(status);
 
-        // Create Remove button
+        // Remove button
         const removeBtn = document.createElement("button");
 
         removeBtn.textContent = "Remove";
         removeBtn.classList.add("remove-btn");
 
-        // Remove button functionality
         removeBtn.addEventListener("click", () => {
 
             const index = myLibrary.findIndex(function(currentBook) {
@@ -68,6 +77,22 @@ function displayBooks() {
         });
 
         card.appendChild(removeBtn);
+
+        // Toggle Read button
+        const toggleBtn = document.createElement("button");
+
+        toggleBtn.textContent = "Toggle Read";
+        toggleBtn.classList.add("toggle-btn");
+
+        toggleBtn.addEventListener("click", () => {
+
+            book.toggleRead();
+
+            displayBooks();
+
+        });
+
+        card.appendChild(toggleBtn);
 
         libraryDiv.appendChild(card);
     });

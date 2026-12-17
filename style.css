@@ -16,3 +16,25 @@ dialog form {
 dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
 }
+/* Read book styling */
+.card.read {
+    border-left: 6px solid green;
+}
+
+/* Toggle Read button */
+.toggle-btn {
+    background-color: blue;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Remove button */
+.remove-btn {
+    background-color: red;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+}
