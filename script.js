@@ -6,6 +6,7 @@ function Book(title, author, pages, read) {
    this.pages = pages ; 
    this.read = read ;
 }
+
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
@@ -17,3 +18,37 @@ addBookToLibrary("CSS", "Robert", 250, true);
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, true);
 addBookToLibrary("Atomic Habits", "James Clear", 320, false)
 console.log(myLibrary);
+
+const libraryDiv = document.getElementById("library");
+
+function displayBooks() {
+    libraryDiv.innerHTML = "";
+
+    myLibrary.forEach(function(book) {
+
+        const card = document.createElement("div");
+
+        card.classList.add("card");
+
+        card.dataset.id = book.id;
+
+        const title = document.createElement("h3");
+        const author = document.createElement("p");
+        const pages = document.createElement("p");
+        const status = document.createElement("p");
+
+        title.textContent = book.title;
+        author.textContent = `by ${book.author}`;
+        pages.textContent = `${book.pages} pages`;
+        status.textContent = book.read ? "Read" : "Not read yet";
+
+        card.appendChild(title);
+        card.appendChild(author);
+        card.appendChild(pages);
+        card.appendChild(status);
+
+        libraryDiv.appendChild(card);
+
+    });
+}
+ displayBooks();
