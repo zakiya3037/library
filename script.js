@@ -48,6 +48,27 @@ function displayBooks() {
         card.appendChild(pages);
         card.appendChild(status);
 
+        // Create Remove button
+        const removeBtn = document.createElement("button");
+
+        removeBtn.textContent = "Remove";
+        removeBtn.classList.add("remove-btn");
+
+        // Remove button functionality
+        removeBtn.addEventListener("click", () => {
+
+            const index = myLibrary.findIndex(function(currentBook) {
+                return currentBook.id === book.id;
+            });
+
+            myLibrary.splice(index, 1);
+
+            displayBooks();
+
+        });
+
+        card.appendChild(removeBtn);
+
         libraryDiv.appendChild(card);
     });
 }
@@ -70,6 +91,7 @@ cancelBtn.addEventListener("click", () => {
     dialog.close();
 });
 
+// Form submission
 
 form.addEventListener("submit", (event) => {
 
