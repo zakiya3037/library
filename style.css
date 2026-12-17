@@ -1,40 +1,307 @@
+
+
+:root {
+    --dark-plum: #1B0E20;
+    --deep-mauve: #44334A;
+    --lavender: #8D77A8;
+    --soft-lilac: #D1C0EC;
+    --dusty-lavender: #C4ADDD;
+
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(27, 14, 32, 0.15);
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: var(--dark-plum);
+
+    background:
+        radial-gradient(circle at 10% 10%, #D1C0EC 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #C4ADDD 0%, transparent 35%),
+        linear-gradient(135deg, #8D77A8, #D1C0EC);
+
+    padding: 50px 7%;
+}
+
+
+
+
+h1 {
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--dark-plum);
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+
+
+
+#new-book-btn {
+    display: block;
+    margin: 0 auto 40px;
+
+    background-color: var(--dark-plum);
+    color: var(--soft-lilac);
+
+    border: 1px solid var(--dusty-lavender);
+    border-radius: 30px;
+
+    padding: 13px 30px;
+    font-size: 1rem;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#new-book-btn:hover {
+    background-color: var(--deep-mauve);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+
+
 #library {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+
+    gap: 25px;
+    align-items: stretch;
 }
+
+
+
+
 .card {
-    border: 1px solid black;
-    border-radius: 8px;
-    padding: 16px;
+    background: rgba(255, 255, 255, 0.38);
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+
+    /* Same left border for ALL cards */
+    border-left: 6px solid var(--dark-plum);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+    overflow-wrap: anywhere;
 }
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(27, 14, 32, 0.22);
+}
+
+.card h3 {
+    color: var(--dark-plum);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--deep-mauve);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+
+
+
+.card button {
+    border: none;
+    border-radius: 20px;
+
+    padding: 9px 15px;
+    margin: 8px 5px 0 0;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.remove-btn {
+    background-color: var(--dark-plum);
+    color: var(--soft-lilac);
+}
+
+.toggle-btn {
+    background-color: var(--lavender);
+    color: white;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(27, 14, 32, 0.18);
+}
+
+
+
+dialog {
+    width: min(90%, 430px);
+    max-width: 430px;
+
+    margin: auto;
+    padding: 30px;
+
+    border: 1px solid var(--dusty-lavender);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #D1C0EC,
+        #C4ADDD
+    );
+
+    color: var(--dark-plum);
+
+    box-shadow: 0 20px 60px rgba(27, 14, 32, 0.3);
+}
+
+dialog::backdrop {
+    background: rgba(27, 14, 32, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+
+
+
 dialog form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-}
-/* Read book styling */
-.card.read {
-    border-left: 6px solid green;
+    gap: 12px;
 }
 
-/* Toggle Read button */
-.toggle-btn {
-    background-color: blue;
-    color: white;
-    padding: 8px 15px;
-    border: none;
+dialog label {
+    font-weight: bold;
+    color: var(--dark-plum);
+    font-size: 0.95rem;
+}
+
+dialog input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--lavender);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--dark-plum);
+
+    font-size: 1rem;
+    outline: none;
+}
+
+dialog input:focus {
+    border-color: var(--dark-plum);
+    box-shadow: 0 0 0 3px rgba(141, 119, 168, 0.25);
+}
+
+dialog input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--dark-plum);
     cursor: pointer;
 }
 
-/* Remove button */
-.remove-btn {
-    background-color: red;
-    color: white;
-    padding: 8px 15px;
+dialog button {
     border: none;
+    border-radius: 20px;
+
+    padding: 12px;
+    margin-top: 8px;
+
+    background-color: var(--dark-plum);
+    color: var(--soft-lilac);
+
+    font-family: inherit;
+    font-size: 1rem;
+
     cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+dialog button:hover {
+    background-color: var(--deep-mauve);
+}
+
+
+
+/* Tablets */
+
+@media (max-width: 768px) {
+    body {
+        padding: 35px 5%;
+    }
+
+    #library {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 210px), 1fr)
+        );
+
+        gap: 18px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+    body {
+        padding: 25px 16px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    #new-book-btn {
+        margin-bottom: 30px;
+    }
+
+    #library {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    dialog {
+        padding: 22px;
+    }
+
+    .card button {
+        padding: 10px 13px;
+    }
 }
